@@ -48,17 +48,17 @@ Não há frameworks externos, dependências JavaScript ou etapa de compilação.
 └── README.md      # Documentação do projeto
 ```
 
-## Como executar
+
 
 O formulário depende do backend PHP e não funciona ao abrir `index.html` diretamente ou servir o projeto com um servidor apenas estático.
 
-Na raiz do projeto, inicie o servidor PHP embutido:
+Na raiz do projeto, inicio o servidor PHP embutido:
 
 ```bash
 php -S 127.0.0.1:8000
 ```
 
-Abra a página em:
+Abro a página em:
 
 ```text
 http://127.0.0.1:8000
@@ -70,7 +70,7 @@ O arquivo `.htaccess` bloqueia o acesso HTTP direto à pasta em servidores Apach
 
 ## Testes automatizados da API
 
-Execute na raiz do projeto:
+Executo na raiz do projeto:
 
 ```bash
 php tests/agendar_test.php
@@ -94,7 +94,7 @@ A suíte usa `PDO` com SQLite em memória, sem criar arquivos de banco. Ela veri
 
 O endpoint responde com `201` quando grava a solicitação, `422` com erros por campo quando os dados são inválidos e `429` quando o IP excede três envios em dez minutos. O campo honeypot `website` (ou `company`) é ignorado e não gera gravação.
 
-Cada consulta armazena um hash SHA-256 do IP, não o endereço IP em texto. O banco contém informações pessoais e relatos potencialmente sensíveis: mantenha-o fora do controle de versão, limite o acesso no servidor e defina procedimentos de retenção e exclusão adequados.
+Cada consulta armazena um hash SHA-256 do IP, não o endereço IP em texto. 
 
 ## Personalização
 
@@ -105,7 +105,7 @@ Grande parte das informações pode ser ajustada diretamente nos arquivos:
 - **Áreas de atuação, formulário, diferenciais, etapas, depoimentos e dados do rodapé:** `script.js`
 - **Áreas aceitas pela API:** lista `$areasPermitidas` em `api/agendar.php` (mantenha-a sincronizada com `practiceAreas` em `script.js`)
 
-Os telefones, e-mails e endereço atualmente são dados de exemplo. Antes da publicação, substitua todas as ocorrências:
+Os telefones, e-mails e endereço atualmente são dados de exemplo. 
 
 ```text
 (11) 99999-9999
@@ -115,17 +115,12 @@ Av. Paulista, 1000 — São Paulo, SP
 OAB/SP Nº 000.000
 ```
 
-Para atualizar o WhatsApp, altere o número no link `https://wa.me/5511999999999` e nos demais contatos de telefone.
+Para atualizar o WhatsApp, é só alterar o número no link `https://wa.me/5511999999999` e nos demais contatos de telefone.
 
 ## Imagens
 
 As imagens do advogado são carregadas de uma URL externa do Unsplash e possuem comentários no `index.html` indicando os pontos de substituição.
 
-Para utilizar retratos oficiais:
-
-1. Adicione as imagens na pasta do projeto.
-2. Substitua os valores de `src` das classes `.portrait-image` e `.about-image`.
-3. Atualize o atributo `alt` com uma descrição adequada.
 
 Exemplo:
 
@@ -147,12 +142,8 @@ Os estilos possuem breakpoints para:
 - Até 768 px
 - Até 380 px
 
-Para testar, utilize as ferramentas de desenvolvedor do navegador e selecione diferentes tamanhos de tela.
 
 ## Publicação
 
-O projeto requer uma hospedagem que execute PHP 8.3 e disponibilize PDO SQLite; uma hospedagem estática não executa o endpoint. Configure o servidor para encaminhar as requisições PHP, permita que o processo PHP escreva em `database/` e bloqueie acesso HTTP direto a essa pasta (a regra `.htaccess` cobre Apache).
-
-Antes da publicação, revise e substitua os dados fictícios, textos provisórios, imagens ilustrativas e links de contato.
-
-Use uma hospedagem PHP ou servidor próprio que atenda a esses requisitos. Serviços de hospedagem estática não executam `api/agendar.php`; neles, o formulário só funcionará se a API for publicada separadamente em um ambiente compatível.
+O projeto requer uma hospedagem que execute PHP 8.3 e disponibilize PDO SQLite; uma hospedagem estática não executa o endpoint. 
+Serviços de hospedagem estática não executam `api/agendar.php`; neles, o formulário só funcionará se a API for publicada separadamente em um ambiente compatível.
