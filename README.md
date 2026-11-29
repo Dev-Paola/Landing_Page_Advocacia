@@ -66,7 +66,7 @@ http://127.0.0.1:8000
 
 O diretório `database/` precisa ter permissão de escrita para o usuário que executa o PHP. O endpoint cria automaticamente `database/consultas.sqlite` e as tabelas necessárias.
 
-O arquivo `.htaccess` bloqueia o acesso HTTP direto à pasta em servidores Apache. Em Nginx ou outro servidor, configure uma regra equivalente para negar acesso a `database/`; não publique o banco SQLite como arquivo estático.
+O arquivo `.htaccess` bloqueia o acesso HTTP direto à pasta em servidores Apache. 
 
 ## Testes automatizados da API
 
